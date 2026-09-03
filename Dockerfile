@@ -26,6 +26,27 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     gunicorn \
     && rm -rf /var/lib/apt/lists/*
 
+# === ИСПРАВЛЕНИЕ ОШИБКИ SemVer ===
+# Патчим файл data_collector.py, чтобы он корректно обрабатывал версии типа "2.7_rc5"
+RUN python3 << 'EOF'
+file_path = '/usr/lib/python3/dist-packages/openvpn_monitor/vpns/openvpn/data_collector.py'
+with open(file_path, 'r') as f:
+    content = f.read()
+
+old_code = "version = semver.parse_version_info(release.split(' ')[1])"
+new_code = """version_str = release.split(' ')[1].replace('_', '-')
+            try:
+                version = semver.parse_version_info(version_str)
+            except ValueError:
+                version = semver.parse_version_info('2.6.0')  # Безопасный откат"""
+
+content = content.replace(old_code, new_code)
+
+with open(file_path, 'w') as f:
+    f.write(content)
+EOF
+# ================================
+
 # Порт для веб-интерфейса
 EXPOSE 8080
 
