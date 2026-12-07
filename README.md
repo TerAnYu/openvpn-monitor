@@ -2,7 +2,11 @@
 
 Docker-образ для [openvpn-monitor](https://github.com/furlongm/openvpn-monitor) на базе Python 3.11 + Gunicorn.
 
-Устанавливает оригинальный пакет `openvpn-monitor` из PyPI без патчей и модификаций.
+## Готовый образ
+
+```bash
+docker pull ghcr.io/teranyu/openvpn-monitor:latest
+```
 
 ## Быстрый старт
 
@@ -15,7 +19,7 @@ docker compose up -d
 Или отдельно:
 
 ```bash
-docker build -t ghcr.io/teranyu/docker-openvpn-monitor:latest .
+docker build -t ghcr.io/teranyu/openvpn-monitor:latest .
 docker compose up -d
 ```
 
@@ -44,11 +48,21 @@ show_disconnect=false
 
 Веб-интерфейс доступен на `http://localhost:8080`.
 
+## Патчи
+
+Dockerfile включает патчи для совместимости с OpenVPN 2.7+:
+
+- Нормализация версий (`2.7_rc5` → `2.7.0-rc5`)
+- Обработка timeout при подключении к management-порту
+- Префиксы протоколов (`udp4:`, `tcp4:` и т.д.)
+- MAC-адреса с суффиксом `@0` (DCO)
+- Защита шаблона от `None` last_seen
+
 ## Структура
 
 | Файл | Назначение |
 |------|-----------|
-| `Dockerfile` | Python 3.11-slim + pip install openvpn-monitor + gunicorn |
+| `Dockerfile` | Python 3.11-slim + pip install openvpn-monitor + gunicorn + патчи |
 | `docker-compose.yml` | Конфиг и GeoIP через volumes, port 8080 |
 | `openvpn-monitor.conf` | Конфигурация мониторинга |
 | `GeoLite2-City.mmdb` | GeoIP база (не в git, скачивается отдельно) |
