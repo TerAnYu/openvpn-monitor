@@ -1,4 +1,4 @@
-FROM docker-hub.registry.eltex.loc/library/python:3.11-slim-bookworm
+FROM python:3.11-slim-bookworm
 
 RUN pip install --no-cache-dir --break-system-packages \
     openvpn-monitor==2.0.4 \
