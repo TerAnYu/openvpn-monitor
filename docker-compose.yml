@@ -1,5 +1,6 @@
 services:
   openvpn-monitor:
+    build: .
     image: ghcr.io/teranyu/docker-openvpn-monitor:latest
     container_name: openvpn-monitor
     ports:
