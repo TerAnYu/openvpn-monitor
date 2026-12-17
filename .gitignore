@@ -1,0 +1,5 @@
+*.log
+*.tmp
+.env
+GeoLite2-City.mmdb
+angie/
